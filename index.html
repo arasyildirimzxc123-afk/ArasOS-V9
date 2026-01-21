@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARAS OSLO - Official AI System</title>
+    <style>
+        /* ARAS OSLO KURUMSAL TASARIM */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; cursor: default; }
+        
+        body { 
+            background: #000; /* Aras Oslo Siyahı */
+            color: #fff; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+        }
+
+        /* ÜST PANEL */
+        .header { 
+            padding: 25px; 
+            background: linear-gradient(90deg, #111, #00d4ff); 
+            text-align: center; 
+            border-bottom: 3px solid #00d4ff;
+            letter-spacing: 8px;
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        /* ANA EKRAN */
+        .content { 
+            flex-grow: 1; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px;
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+        }
+
+        .status-box {
+            border-left: 5px solid #00d4ff;
+            background: rgba(0, 212, 255, 0.05);
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* PREMİUM PENCERESİ - KESKİN KÖŞELER */
+        #premiumWindow {
+            display: none; 
+            position: fixed; 
+            top: 50%; left: 50%; 
+            transform: translate(-50%, -50%);
+            background: #000; 
+            border: 4px solid #ffd700; 
+            padding: 40px; 
+            z-index: 10000;
+            text-align: center; 
+            width: 400px; 
+            box-shadow: 0 0 100px rgba(255, 214, 0, 0.3);
+        }
+
+        /* BUTONLAR */
+        .footer-actions { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 2px; 
+            background: #333;
+        }
+
+        .btn { 
+            padding: 25px; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-free { background: #111; color: #00d4ff; }
+        .btn-free:hover { background: #00d4ff; color: #000; }
+
+        .btn-premium { background: #ffd700; color: #000; }
+        .btn-premium:hover { background: #fff; }
+
+        /* GÖREV ÇUBUĞU */
+        .taskbar { 
+            height: 65px; 
+            background: #000; 
+            border-top: 1px solid #333; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: #00d4ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="premiumWindow">
+        <h1 style="color:#ffd700; font-size: 35px;">PREMIUM</h1>
+        <p style="margin: 20px 0; color: #ccc;">AI Video Oluşturma Motoru sadece Premium üyeler içindir.</p>
+        <div style="font-size: 32px; font-weight: bold; margin-bottom: 25px;">400 TL / AY</div>
+        <button onclick="closePremium()" style="background:#ffd700; padding:15px; width:100%; border:none; font-weight:bold; cursor:pointer;">SATIN AL</button>
+        <p onclick="closePremium()" style="margin-top:20px; cursor:pointer; font-size:12px; opacity:0.5;">Kapat</p>
+    </div>
+
+    <div class="header">ARAS OSLO</div>
+
+    <div class="content">
+        <div class="status-box">
+            <h2 style="color: #00d4ff;">Sistem Aktif</h2>
+            <p style="color: #888; margin-top: 10px;">Aras Oslo Bulut Sunucularına Bağlanıldı.</p>
+            <p style="color: #888;">Lokasyon: arasoslo.com.net (Simüle Ediliyor)</p>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <button class="btn btn-free" onclick="alert('Fotoğraf sistemi açılıyor...')">FOTOĞRAF GÖNDER</button>
+        <button class="btn btn-free" onclick="alert('Video sistemi açılıyor...')">VİDEO GÖNDER</button>
+        <button class="btn btn-premium" onclick="openPremium()">VİDEO YAPTIR</button>
+    </div>
+
+    <div class="taskbar">
+        © 2026 ARAS OSLO CORPORATION | AI CORE v1.8
+    </div>
+
+    <script>
+        function openPremium() { document.getElementById('premiumWindow').style.display = 'block'; }
+        function closePremium() { document.getElementById('premiumWindow').style.display = 'none'; }
+    </script>
+</body>
+</html>
